@@ -12,6 +12,8 @@ import { badge, Heading, Icon, iconButton, JsonLd, panel, Price, primary, quiet,
 const tabs = ['مشخصات', 'ترکیبات و مادهٔ مؤثره', 'اندیکاسیون', 'روش مصرف', 'عوارض و تداخل', 'منع مصرف', 'نگهداری', 'پرسش‌های متداول'] as const;
 export function ProductPage({ item, add, favorite, toggleFavorite }: { item: Product; add: Add; favorite: boolean; toggleFavorite: () => void }) {
   const [back, setBack] = useState(false);
+  const [quantity, setQuantity] = useState(1);
+  const [shared, setShared] = useState(false);
   const [tab, setTab] = useState(0);
   const detail = tabs[tab];
   const related = products.filter(product => product.category === item.category && product.slug !== item.slug);
@@ -24,6 +26,7 @@ export function ProductPage({ item, add, favorite, toggleFavorite }: { item: Pro
   return <div className="space-y-6">
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Product', name: item.name, category: item.category, description: 'نمونهٔ نمایشی کاتالوگ آریودرما', url: new URL(productUrl(item.slug), site).href }} />
     <JsonLd data={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: productFaq.map(faq => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) }} />
+    <nav aria-label="مسیر صفحه" className="flex flex-wrap items-center gap-1 text-sm text-muted"><Link href="/" className="inline-flex min-h-11 items-center rounded-md hover:underline">خانه</Link><span aria-hidden="true">/</span><Link href={catalogUrl({ دسته: item.category })} className="inline-flex min-h-11 items-center rounded-md hover:underline">{item.category}</Link><span aria-hidden="true">/</span><span aria-current="page" className="font-bold text-ink">{item.name}</span></nav>
     <Heading page title={item.name} action={<Link className={quiet} href={catalogUrl({ دسته: item.category })}>بازگشت به کاتالوگ <Icon name="arrow" size={16} /></Link>} />
     <div className="grid gap-4 md:grid-cols-[1fr_1.1fr]">
       <div className={`${panel} grid gap-3`}><figure className="grid min-h-54 place-items-center rounded-xl bg-sage p-3"><div className="h-48 max-w-full w-44"><Pack kind={item.kind} color={item.color} back={back} /></div><figcaption className="text-sm text-muted">تصویر نمایشی · نمای {back ? 'پشت' : 'رو'}</figcaption></figure>
@@ -33,7 +36,16 @@ export function ProductPage({ item, add, favorite, toggleFavorite }: { item: Pro
         <dl className="grid gap-2 text-sm">{([['دسته', item.category], ['مادهٔ مؤثره', item.active ?? pending], ['حجم', item.volume ?? pending], ['موجودی', item.stock === undefined ? pending : item.stock ? 'موجود' : 'ناموجود']] as const).map(([key, value]) => <div key={key} className="flex flex-wrap justify-between gap-x-4"><dt className="text-muted">{key}</dt><dd>{value}</dd></div>)}</dl>
         <div className="border-t border-line pt-3"><p className="font-bold">قیمت: <Price value={item.price} /></p><p className="text-sm text-muted">تخفیف: {item.previousPrice !== undefined && item.price !== undefined && item.previousPrice > item.price ? <Price value={item.previousPrice - item.price} /> : pending}</p></div>
         {item.rx && <p className="text-sm text-note">این قلم فقط برای نمایش فرایند بررسی به سبد اضافه می‌شود و قابل پرداخت یا ارسال نیست.</p>}
-        <button className={primary} disabled={item.stock === false} type="button" onClick={() => add(item)}><Icon name="bag" size={18} />{item.rx ? 'افزودن برای بررسی' : 'افزودن به سبد'}</button>
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1" role="group" aria-label="تعداد">
+            <button type="button" className={iconButton} aria-label="کاهش تعداد" onClick={() => setQuantity(current => Math.max(1, current - 1))}><Icon name="minus" size={17} /></button>
+            <bdi className="min-w-6 text-center" aria-live="polite">{quantity.toLocaleString('fa-IR')}</bdi>
+            <button type="button" className={iconButton} aria-label="افزایش تعداد" onClick={() => setQuantity(current => Math.min(99, current + 1))}><Icon name="plus" size={17} /></button>
+          </div>
+          <button className={primary} disabled={item.stock === false} type="button" onClick={() => { for (let index = 0; index < quantity; index += 1) add(item); }}><Icon name="bag" size={18} />{item.stock === false ? 'ناموجود' : item.rx ? 'افزودن برای بررسی' : 'افزودن به سبد'}</button>
+          <button type="button" className={secondary} onClick={async () => { const url = window.location.href; if (navigator.share) { try { await navigator.share({ title: item.name, url }); } catch { /* user cancelled */ } } else { await navigator.clipboard.writeText(url); setShared(true); } }}>{shared ? 'لینک کپی شد' : 'اشتراک‌گذاری'}</button>
+        </div>
+        {item.stock === false && <p className="text-sm text-muted">این محصول فعلاً ناموجود است؛ در نسخهٔ واقعی امکان «خبرم کن» فعال می‌شود.</p>}
       </div>
     </div>
     <section className={panel}>

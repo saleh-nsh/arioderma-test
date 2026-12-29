@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { products } from '../data/products';
 import { digits, faDate } from '../lib/catalog';
+import { useStored } from '../lib/storage';
 import type { Order } from '../lib/commerce';
 import { Link } from '../lib/navigation';
 import { ProductCards } from '../components/ProductCards';
@@ -14,8 +15,8 @@ export function Account({ orders, favorites, add }: { orders: Order[]; favorites
   const [stage, setStage] = useState<'phone' | 'code' | 'account'>('phone');
   const [section, setSection] = useState<typeof sections[number]>('پروفایل');
   const [error, setError] = useState('');
-  const [profile, setProfile] = useState({ name: '', city: '' });
-  const [addresses, setAddresses] = useState<string[]>([]);
+  const [profile, setProfile] = useStored('profile', { name: '', city: '' });
+  const [addresses, setAddresses] = useStored<string[]>('addresses', []);
   const [address, setAddress] = useState('');
   const [saved, setSaved] = useState(false);
   function signIn(event: FormEvent<HTMLFormElement>) {

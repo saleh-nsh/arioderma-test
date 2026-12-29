@@ -1,0 +1,12 @@
+{
+  "name": "آریودرما",
+  "short_name": "آریودرما",
+  "description": "همراه درمان پوست؛ مشاوره، تجویز و تحویل محصول درمانی با پیگیری",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#07594c",
+  "icons": [{ "src": "/favicon.png", "sizes": "512x512", "type": "image/png" }]
+}

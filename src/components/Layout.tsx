@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import type { FormEvent } from 'react';
-import { pending } from '../data/products';
+import { pending, products } from '../data/products';
 import { catalogUrl, Link, routes } from '../lib/navigation';
 import { faNumber } from '../lib/catalog';
 import { badge, frame, Icon, iconButton, quiet } from './ui';
@@ -24,7 +24,8 @@ export function Header({ path, count, query, go }: { path: string; count: number
       <Link href="/" className="inline-flex min-h-11 items-center gap-2 rounded-xl font-bold text-brand"><span className="grid size-9 place-items-center rounded-xl bg-brand text-white"><Icon name="leaf" size={20} /></span><span className="text-lg">آریودرما</span></Link>
       <nav aria-label="ناوبری اصلی" className="hidden grow items-center gap-1 lg:flex">{links.map(([label, url]) => <Link key={url} href={url} aria-current={path === url ? 'page' : undefined} className={`${quiet} aria-[current=page]:bg-sage`}>{label}</Link>)}</nav>
       <form key={query} role="search" onSubmit={search} className="order-last flex min-w-0 basis-full items-center rounded-xl border border-control bg-canvas pe-0.5 ps-2 lg:order-none lg:basis-56">
-        <input className="min-h-11 min-w-0 flex-1 rounded-lg px-2 text-sm placeholder:text-muted focus-visible:outline-offset-0" name="search" type="search" aria-label="جست‌وجوی محصول" placeholder="جست‌وجوی محصول" defaultValue={query} maxLength={100} />
+        <input className="min-h-11 min-w-0 flex-1 rounded-lg px-2 text-sm placeholder:text-muted focus-visible:outline-offset-0" name="search" type="search" aria-label="جست‌وجوی محصول" placeholder="جست‌وجوی محصول، مثلاً ضدآفتاب" defaultValue={query} maxLength={100} list="search-suggestions" autoComplete="off" />
+        <datalist id="search-suggestions">{products.flatMap(item => [item.name, ...item.aliases]).map(term => <option key={term} value={term} />)}</datalist>
         <button className={iconButton} type="submit" aria-label="جست‌وجو"><Icon name="search" size={19} /></button>
       </form>
       <div className="ms-auto flex items-center gap-1">
