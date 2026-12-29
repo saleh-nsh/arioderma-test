@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /سبد
+Disallow: /پرداخت
+Disallow: /حساب
+Disallow: /سفارش/
+
+Sitemap: https://arioderma.ir/sitemap.xml

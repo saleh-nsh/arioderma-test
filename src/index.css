@@ -1,0 +1,51 @@
+@font-face { font-family: 'Vazirmatn'; src: url('/fonts/vazirmatn-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Vazirmatn'; src: url('/fonts/vazirmatn-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Vazirmatn'; src: url('/fonts/vazirmatn-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas: #f8fbf9;
+  --color-paper: #ffffff;
+  --color-ink: #15382f;
+  --color-muted: #47665d;
+  --color-brand: #07594c;
+  --color-brand-dark: #06493f;
+  --color-sage: #e8f4ee;
+  --color-studio: #dcece4;
+  --color-line: #dce9e4;
+  --color-control: #798e82;
+  --color-danger: #a2332b;
+  --color-danger-soft: #fff6f4;
+  --color-note: #745127;
+  --color-note-soft: #f7f0e5;
+}
+
+@layer base {
+  html {
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
+    line-height: 1.8;
+    scrollbar-gutter: stable;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+
+  :where(button:not(:disabled), select, input[type='checkbox']) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

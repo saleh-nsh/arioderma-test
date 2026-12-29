@@ -1,0 +1,11 @@
+{
+  "title": "آریودرما | مراقبت پوست و سلامت",
+  "description": "پیش‌نمایش فارسی آریودرما؛ مرور محصولات بر اساس دغدغهٔ پوست و تجربهٔ خرید آزمایشی.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
